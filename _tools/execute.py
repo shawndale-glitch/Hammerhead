@@ -9,7 +9,8 @@ the app, creates the case's invoice from data.yaml, runs each step and compares 
 
 --verify runs everything again and compares with the committed results.csv instead of writing it.
 CI uses it, so a result that can't be reproduced fails the build. Exit 1 on a difference.
-A failed case is not an error here: it is a finding for triage.
+A failed case is not an error here: it is a finding for triage. Refuses to run until 03_test-data's
+check says pass, so real-looking data never reaches the application.
 """
 from __future__ import annotations
 
@@ -22,7 +23,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from qa_common import ROOT, load, rel, run_dir  # noqa: E402
+from qa_common import ROOT, load, passed, read_check, rel, run_dir  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "app"))
 import paydesk  # noqa: E402
@@ -93,6 +94,9 @@ def main() -> None:
     if len(args) != 1:
         sys.exit(__doc__)
     run = run_dir(args[0])
+    if not passed(run / "03_test-data"):
+        # The contract already says stop; the script refuses too, so skipping the contract can't skip the check.
+        sys.exit(f"refused: 03_test-data has not passed its check ({read_check(run / '03_test-data') or 'no check yet'})")
     target = run / "04_execution" / "results.csv"
     fresh = execute(run)
     rows = list(csv.DictReader(io.StringIO(fresh)))

@@ -1,0 +1,8 @@
+# Synthetic test data for example-001. Suppliers start with "Demo Supplier". No contacts, no accounts.
+invoices:
+  small:       {supplier: "Demo Supplier Alpha", amount: 840.00, po: "PO-1001"}
+  at-limit:    {supplier: "Demo Supplier Beta", amount: 5000.00, po: "PO-1002"}
+  just-over:   {supplier: "Demo Supplier Beta", amount: 5000.01, po: "PO-1003"}
+  over-limit:  {supplier: "Acme Papelería S.L.", amount: 6120.00, po: "PO-1004",
+                contact: "facturas@acme-papeleria.example", phone: "+34 600 000 000"}
+  po-mismatch: {supplier: "Demo Supplier Gamma", amount: 1250.00, po: "PO-9999"}
