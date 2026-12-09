@@ -1,0 +1,67 @@
+# Test cases for example-001. execute.py runs these. Format: stages/02_test-design/CONTEXT.md.
+cases:
+- id: TC-01
+  title: An invoice of €840 is scheduled without approval
+  covers: [path-3, "11:262"]
+  criticality: critical
+  invoice: small
+  steps:
+  - {do: pay, expect: 200}
+  final_status: scheduled
+
+- id: TC-02
+  title: An invoice of exactly €5,000 is scheduled without approval
+  covers: ["11:277", "11:259"]
+  criticality: critical
+  invoice: at-limit
+  steps:
+  - {do: pay, expect: 200}
+  final_status: scheduled
+
+- id: TC-03
+  title: An invoice of €5,000.01 can't be scheduled without approval
+  covers: ["11:277", "11:259"]
+  criticality: critical
+  invoice: just-over
+  steps:
+  - {do: pay, expect: 409}
+  final_status: received
+
+- id: TC-04
+  title: An invoice of €6,120 is scheduled only after the Finance Manager approves it
+  covers: [path-4, "11:280", "11:262"]
+  criticality: critical
+  invoice: over-limit
+  steps:
+  - {do: pay, expect: 409}
+  - {do: approve, expect: 200}
+  - {do: pay, expect: 200}
+  final_status: scheduled
+
+- id: TC-05
+  title: An invoice whose PO doesn't match is returned to the supplier with a reason
+  covers: [path-2, "11:267"]
+  criticality: high
+  invoice: po-mismatch
+  steps:
+  - {do: return, reason: "PO-9999 doesn't match an open purchase order", expect: 200}
+  final_status: returned
+
+- id: TC-06
+  title: An invoice can't be returned without a reason
+  covers: ["11:267"]
+  criticality: high
+  invoice: po-mismatch
+  steps:
+  - {do: return, reason: "", expect: 400}
+  final_status: received
+
+- id: TC-07
+  title: An approved invoice can't be approved again
+  covers: ["11:280"]
+  criticality: high
+  invoice: over-limit
+  steps:
+  - {do: approve, expect: 200}
+  - {do: approve, expect: 409}
+  final_status: approved
