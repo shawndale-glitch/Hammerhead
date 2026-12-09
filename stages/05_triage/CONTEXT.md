@@ -14,7 +14,7 @@ Do NOT load: the application code (diagnosing the cause is the developers' job),
 ## Process
 1. If `runs/<run>/04_execution/check.md` doesn't start with `pass`, stop.
 2. Group the failed rows by cause. For each cause, copy `_templates/defect.md` to `runs/<run>/05_triage/defects/DEF-nnn.md` and fill it: severity from `_shared/severity.yaml`, the failed cases, the model rule it breaks, expected against actual.
-3. When this run retests a defect from an earlier run, say in that defect's file whether it is fixed, citing the case.
+3. When this run retests a defect from an earlier run, say under **Open defects** in this run's `decision.md` whether it is fixed, citing the cases. Never edit an earlier run: it is a record of what was true then.
 4. Copy `_templates/run/05_triage/decision.md` and fill **Open defects** and a recommendation in **Reason**, applying the go/no-go rule. Leave `decision:` and `signed:` for the business owner.
 
 ## Outputs
