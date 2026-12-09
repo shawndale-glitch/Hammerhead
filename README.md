@@ -2,7 +2,7 @@
 
 **A QA pipeline that is only folders and markdown. One agent runs six numbered stages, every stage ends at a check, and nothing moves on until the check passes. It ends in a run report with a go/no-go that a person signs.**
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/shawndale-glitch/hammerhead?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/shawndale-glitch/Hammerhead?quickstart=1)
 
 This project explores one question:
 
@@ -14,7 +14,7 @@ Hammerhead tests releases of **PayDesk**, a small fictional accounts-payable app
 |---|---|
 | 30 seconds | This page, down to [Why this matters](#why-this-matters) |
 | 5 minutes | [The no-go report](runs/example-001/06_report/report.md), the [defect](runs/example-001/05_triage/defects/DEF-001.md) and the [stage contract](stages/04_execution/CONTEXT.md) that produced the results |
-| 20 minutes | [AGENTS.md](AGENTS.md), then every `CONTEXT.md` in [stages/](CONTEXT.md) in order, and the [commit history](https://github.com/shawndale-glitch/hammerhead/commits/main) of `runs/example-001` |
+| 20 minutes | [AGENTS.md](AGENTS.md), then every `CONTEXT.md` in [stages/](CONTEXT.md) in order, and the [commit history](https://github.com/shawndale-glitch/Hammerhead/commits/main) of `runs/example-001` |
 | An interview slot | The [walkthrough](WALKTHROUGH.md): a 15-minute live demo of this repository |
 
 ## What this demonstrates
