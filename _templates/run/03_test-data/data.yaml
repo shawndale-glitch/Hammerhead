@@ -1,0 +1,3 @@
+# Synthetic test data for {run-id}. Suppliers start with "Demo Supplier". No contacts, no accounts.
+invoices:
+  "{key}": {supplier: "Demo Supplier {name}", amount: 0.00, po: "PO-0000"}

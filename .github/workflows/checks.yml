@@ -1,0 +1,41 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Every link and contract input resolves
+        run: python _tools/links.py
+
+      - name: Each run's script checks still hold, and its results reproduce
+        run: |
+          set -e
+          for run in runs/*/; do
+            run=${run%/}
+            echo "::group::$run"
+            if [ -f "$run/03_test-data/check.md" ] && head -1 "$run/03_test-data/check.md" | grep -q '^pass'; then
+              python _tools/sensitive_scan.py "$run/03_test-data"
+            fi
+            if [ -f "$run/04_execution/results.csv" ]; then
+              python _tools/execute.py "$run" --verify
+              python _tools/results_check.py "$run"
+            fi
+            if [ -f "$run/06_report/report.md" ]; then
+              python _tools/report.py "$run" --verify
+            fi
+            echo "::endgroup::"
+          done
+
+      - name: Status of every run
+        run: python _tools/status.py

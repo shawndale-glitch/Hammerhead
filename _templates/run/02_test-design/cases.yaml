@@ -1,0 +1,10 @@
+# Test cases for {run-id}. execute.py runs these. Format: stages/02_test-design/CONTEXT.md.
+cases:
+- id: TC-01
+  title: "{what must be true, as a sentence}"
+  covers: ["{path-n or node ID}"]
+  criticality: "{critical | high | medium | low}"
+  invoice: "{key in ../03_test-data/data.yaml}"
+  steps:
+  - {do: "{approve | pay | return | cost-centre | note}", expect: 200}
+  final_status: "{received | approved | scheduled | returned}"

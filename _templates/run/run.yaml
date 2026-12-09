@@ -1,0 +1,7 @@
+# One QA run. new_run.py fills id, release and created.
+id: "{run-id}"
+process: P2P-03                 # inputs/<process>/ holds its workflow.yaml and scenarios
+app: PayDesk
+release: "{x.y.z}"              # the release under test; execute.py tests exactly this
+release_notes: inputs/releases/paydesk-{x.y.z}.md
+created: "{date}"
