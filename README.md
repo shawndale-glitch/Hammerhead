@@ -1,6 +1,6 @@
 # Hammerhead 🦈
 
-**A QA pipeline that is only folders and markdown. One agent runs six numbered stages, every stage ends at a check, and nothing moves on until the check passes. It ends in a run report with a go/no-go that a person signs.**
+**A QA pipeline that is only folders and markdown. One agent runs six numbered stages, every stage ends at a check, and nothing moves on until the check passes. Every failure is classified before the business sees it, and the run ends in a report that proposes a go/no-go for the business owner to sign.**
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/shawndale-glitch/Hammerhead?quickstart=1)
 
@@ -13,8 +13,8 @@ Hammerhead tests releases of **PayDesk**, a small fictional accounts-payable app
 | If you have… | Read |
 |---|---|
 | 30 seconds | This page, down to [Why this matters](#why-this-matters) |
-| 5 minutes | [The no-go report](runs/example-001/06_report/report.md), the [defect](runs/example-001/05_triage/defects/DEF-001.md) and the [stage contract](stages/04_execution/CONTEXT.md) that produced the results |
-| 20 minutes | [AGENTS.md](AGENTS.md), then every `CONTEXT.md` in [stages/](CONTEXT.md) in order, and the [commit history](https://github.com/shawndale-glitch/Hammerhead/commits/main) of `runs/example-001` |
+| 5 minutes | [The no-go report](runs/example-001/06_report/report.md), the [defect](runs/example-001/05_triage/defects/DEF-001.md) and the [triage contract](stages/05_triage/CONTEXT.md) that keeps broken tests out of it |
+| 20 minutes | [AGENTS.md](AGENTS.md), then every `CONTEXT.md` in [stages/](CONTEXT.md) in order, and the [commit history](https://github.com/shawndale-glitch/Hammerhead/commits/main) of both runs |
 | An interview slot | The [walkthrough](WALKTHROUGH.md): a 15-minute live demo of this repository |
 
 ## What this demonstrates
@@ -22,10 +22,13 @@ Hammerhead tests releases of **PayDesk**, a small fictional accounts-payable app
 - **Folder structure as agent architecture** ([ICM](https://arxiv.org/abs/2603.16021)): one agent, routed by a 30-line [AGENTS.md](AGENTS.md), loading only the files a stage names
 - **Stage contracts** that list exact inputs, what not to load, numbered steps, one output and one check
 - **Checks that stop the run**: a script or a named person writes `check.md`, and the first line, `pass` or `fail: <why>`, decides whether the next stage starts
-- **The agent drafts, people decide**: the PM agrees the scope, the process SME the cases, the business owner the go/no-go. No agent signs a person's check.
+- **The agent drafts, people decide**: the PM agrees the scope, the process SME the cases, a person confirms each failure's cause, the business owner signs the go/no-go. No agent signs a person's check.
+- **No failure reaches the business unclassified**: each one is a real defect, a broken script, a data problem or an environment problem. Only defects reach the report; the rest send the run back to the stage that can fix them.
+- **One criticality matrix** (blocking, high, medium, low) for cases and defects, with the go/no-go rule: no-go while a blocking defect is open, a high one only with the business owner's express acceptance
 - **Synthetic test data, enforced**: a scan fails on anything that looks like a real name, email, phone or account number, masks what it found, and the execution script refuses to run until it passes
-- **Tests derived from the process model**, not from the app: every case cites a path or node ID in `workflow.yaml`
+- **The expected result comes from the requirement, never from the code**: every case cites a path or node ID in `workflow.yaml`
 - **Evidence that reproduces**: CI runs every committed case again and fails if any result differs
+- **A report with KPIs, generated, never assembled**: pass rate by criticality, model coverage, failures by cause, open defects, and what changed since the previous release
 - **Status read from disk**: `python _tools/status.py` reports every run from what exists, and so can a person opening the folders
 - **Factory and product kept apart**: the method in `stages/`, `_shared/` and `_templates/`; each run's output in `runs/<run>/`
 
@@ -37,9 +40,12 @@ flowchart LR
   C1 --> S2[02 test design] --> C2{{process SME}}
   C2 --> S3[03 test data] --> C3{{sensitive_scan.py}}
   C3 --> S4[04 execution] --> C4{{results_check.py}}
-  C4 --> S5[05 triage] --> C5{{business owner: go / no-go}}
-  C5 --> S6[06 report] --> C6{{QA lead}}
+  C4 --> S5[05 triage: classify failures] --> C5{{person confirms causes}}
+  C5 --> S6[06 report: proposes go/no-go] --> C6{{business owner signs}}
   C3 -. fail: run stops .-> S3
+  C5 -. broken script .-> S2
+  C5 -. data .-> S3
+  C5 -. environment .-> S4
 ```
 
 ```text
@@ -47,7 +53,7 @@ flowchart LR
 ├── AGENTS.md          L0  where am I, where do I go (CLAUDE.md just points here)
 ├── CONTEXT.md         L1  the pipeline on one screen
 ├── stages/            L2  one contract per stage: inputs, process, output, check
-├── _shared/           L3  the factory: QA rules, criticality, severity, sensitive-data patterns
+├── _shared/           L3  the factory: QA rules, criticality matrix, failure causes, sensitive-data patterns
 ├── inputs/            L3  the process model (workflow.yaml, scenarios.feature) and release notes
 ├── _templates/            a new run, defect or decision is a copy, never a blank page
 ├── _tools/                the scripts stages call, and the checks CI runs
@@ -84,9 +90,17 @@ example-001  (PayDesk 1.1.0)
   next: stopped at 03_test-data: fix its output, then _tools/sensitive_scan.py checks it again
 ```
 
-With synthetic data in place, the seven cases run. Two fail: an unapproved invoice of €5,000.01, and one of €6,120, can both be scheduled for payment. The model's rule says anything over €5,000 needs the Finance Manager's approval; the release had the limit at €50,000. Triage records [DEF-001](runs/example-001/05_triage/defects/DEF-001.md) as critical, a bypassed financial control, and the business owner signs a no-go.
+With synthetic data in place, the seven cases run. Two fail: unapproved invoices of €5,000.01 and €6,120 can both be scheduled for payment. A person confirms both as release defects, because the cases follow the model's rule that anything over €5,000 needs the Finance Manager's approval; the release had the limit at €50,000. [DEF-001](runs/example-001/05_triage/defects/DEF-001.md) is blocking, the report proposes a no-go, and the business owner signs it.
 
-**[example-002](runs/example-002/06_report/report.md): PayDesk 1.1.1, go.** The fix release runs the same seven cases. All pass, DEF-001 is recorded as fixed, and the go is signed.
+**[example-002](runs/example-002/06_report/report.md): PayDesk 1.1.1, go.** The fix release runs the same cases plus TC-08, a new one for the approved side of the limit. TC-08 fails, but triage shows the test was wrong, not the release: it expected an approved invoice to stay `approved`, where the model sends it on to payment. The failure is confirmed as a broken script, and the run goes back to test design instead of reaching the business:
+
+```text
+example-002  (PayDesk 1.1.1)
+  05_triage       FAIL: not a release defect, back to 02_test-design
+  next: go back to 02_test-design, then run 04_execution and 05_triage again
+```
+
+With the case fixed and rechecked, all eight pass. The report shows TC-03 and TC-04 moving from fail to pass since example-001, proposes a go, and the business owner signs it.
 
 ## Why folders, not a multi-agent framework
 

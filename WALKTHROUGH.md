@@ -26,7 +26,7 @@ python _tools/status.py
 
 Status comes only from what exists on disk. A person opening the folders sees the same thing.
 
-## 3. A run that stops (4 min)
+## 3. A run that stops (3 min)
 
 Show the history of the data stage:
 
@@ -47,7 +47,7 @@ python _tools/status.py runs/example-002
 git checkout runs/example-002     # put it back
 ```
 
-## 4. Finding a real defect (3 min)
+## 4. Finding a real defect (2 min)
 
 Open [the 1.1.0 release notes](inputs/releases/paydesk-1.1.0.md), then [cases.yaml](runs/example-001/02_test-design/cases.yaml).
 
@@ -58,17 +58,29 @@ Open [the 1.1.0 release notes](inputs/releases/paydesk-1.1.0.md), then [cases.ya
 python _tools/execute.py runs/example-001 --verify
 ```
 
-TC-03 and TC-04 fail: the release has the limit at €50,000. Open [DEF-001](runs/example-001/05_triage/defects/DEF-001.md): it cites the rule it breaks, expected against actual, and the evidence rows. `--verify` is what CI runs: a committed result that can't be reproduced fails the build.
+TC-03 and TC-04 fail: the release has the limit at €50,000. A person confirmed both as release defects in [failures.yaml](runs/example-001/05_triage/failures.yaml), and [DEF-001](runs/example-001/05_triage/defects/DEF-001.md) cites the rule it breaks, expected against actual, and the evidence rows. `--verify` is what CI runs: a committed result that can't be reproduced fails the build.
 
-## 5. People decide (2 min)
+## 5. A failure that isn't a defect (2 min)
 
-Open [decision.md](runs/example-001/05_triage/decision.md) and the [report](runs/example-001/06_report/report.md).
+Show example-002's history:
 
-- The agent drafts the defects and a recommendation against the go/no-go rule in [_shared/severity.yaml](_shared/severity.yaml). The business owner signs `decision:`; the agent never does.
-- The report is generated from the stage files and checked in CI, so nobody can edit a no-go into a go by hand.
-- [example-002](runs/example-002/06_report/report.md) closes the loop: the fix release, the same cases, a signed go.
+```bash
+git log --oneline -- runs/example-002
+git log -p --reverse --format="%n== %s" -- runs/example-002/05_triage/check.md
+```
 
-## 6. Why not a framework (1 min)
+- TC-08 was new in the fix release, and it failed. The agent proposed `script`: the model sends an approved invoice on to payment, so the test's expected `approved` was wrong, not the release. A person confirmed it in [failures.yaml](runs/example-002/05_triage/failures.yaml).
+- `triage_check.py` then failed the stage with a route, *back to 02_test-design*, so the broken test never reached the business as a defect. The causes and their routes are in [_shared/failure-causes.yaml](_shared/failure-causes.yaml): broken script to test design, data to test data, environment to execution.
+
+## 6. People decide (2 min)
+
+Open the [no-go report](runs/example-001/06_report/report.md) and its [decision.md](runs/example-001/06_report/decision.md).
+
+- The report **proposes** the go/no-go from the rule in [_shared/criticality-matrix.yaml](_shared/criticality-matrix.yaml): no-go while a blocking defect is open, a high one only with express acceptance. The business owner signs `decision.md`, and can change the proposal there, with the reason.
+- The KPIs are generated: pass rate by criticality, model coverage, failures by cause, open defects, and what changed since the previous run. CI regenerates the report, so nobody can edit a no-go into a go by hand.
+- [example-002's report](runs/example-002/06_report/report.md) closes the loop: TC-03 and TC-04 go from fail to pass, and the go is signed.
+
+## 7. Why not a framework (1 min)
 
 [README: Why folders](README.md#why-folders-not-a-multi-agent-framework). Say where it loses: concurrency, automatic branching, and order that is only suggested. Then show how this repository covers the last one with scripted checks and CI.
 
