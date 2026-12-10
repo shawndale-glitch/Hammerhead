@@ -66,7 +66,7 @@ Show example-002's history:
 
 ```bash
 git log --oneline -- runs/example-002
-git log -p --reverse --format="%n== %s" -- runs/example-002/05_triage/check.md
+git log -p --grep="TC-08" --format="%n== %s" -- runs/example-002/05_triage/check.md
 ```
 
 - TC-08 was new in the fix release, and it failed. The agent proposed `script`: the model sends an approved invoice on to payment, so the test's expected `approved` was wrong, not the release. A person confirmed it in [failures.yaml](runs/example-002/05_triage/failures.yaml).
