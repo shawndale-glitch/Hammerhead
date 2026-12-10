@@ -1,6 +1,6 @@
 ---
 id: DEF-{nnn}
-severity: {critical | major | minor | cosmetic}
+criticality: {blocking | high | medium | low}
 status: open
 found_in: {release}
 cases: [{TC-nn}]

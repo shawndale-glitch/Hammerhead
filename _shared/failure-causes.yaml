@@ -1,0 +1,15 @@
+# Why a case failed, and where the run goes next. The agent proposes a cause; a person confirms it.
+# Read by 05_triage and _tools/triage_check.py.
+causes:
+  defect:
+    meaning: The release does something the requirement says it must not. The test is right.
+    route: a defect file in 05_triage/defects/, then 06_report
+  script:
+    meaning: The test is wrong (a wrong expected code, a wrong action, a step out of order), not the release.
+    route: back to 02_test-design to fix the case, then 04_execution again
+  data:
+    meaning: The test data doesn't fit the case (a wrong amount, a missing invoice).
+    route: back to 03_test-data to fix the data, then 04_execution again
+  environment:
+    meaning: The application or a service wasn't available or wasn't in a clean state.
+    route: back to 04_execution, to run again once the environment is fixed

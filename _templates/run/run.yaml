@@ -4,4 +4,5 @@ process: P2P-03                 # inputs/<process>/ holds its workflow.yaml and 
 app: PayDesk
 release: "{x.y.z}"              # the release under test; execute.py tests exactly this
 release_notes: inputs/releases/paydesk-{x.y.z}.md
+compare_with: ""                #  an earlier run id, to compare results release on release
 created: "{date}"

@@ -1,0 +1,27 @@
+# The criticality matrix: one scale for test cases and for defects, and the go/no-go rule.
+# In a real programme the business defines this file and changes to it are approved by merge request.
+# Read by 01_scope and 02_test-design (a case's criticality), 05_triage (a defect's) and _tools/report.py.
+owner: Business owner
+
+levels:
+  blocking:
+    meaning: A financial, legal or policy control can be bypassed, money moves wrongly, or data leaks.
+    examples: [approval limits, payment scheduling, who may approve]
+  high:
+    meaning: A main path of the process fails (a scenario path that ends in a business outcome).
+  medium:
+    meaning: An alternative or error path fails, and the user can recover.
+  low:
+    meaning: Wording, layout or convenience.
+
+# Which cases run: blocking and high run on every release; medium when the release touches the area;
+# low when there is time.
+run_every_release: [blocking, high]
+
+go_no_go:
+  rule: >-
+    No-go while any blocking defect is open. A high defect allows a go only with the business
+    owner's express acceptance, recorded in decision.md. Medium and low defects are listed and
+    don't block.
+  proposed_by: _tools/report.py, from the confirmed defects
+  decided_by: Business owner, who reviews the proposal, may adjust it, and signs decision.md

@@ -31,6 +31,9 @@ jobs:
               python _tools/execute.py "$run" --verify
               python _tools/results_check.py "$run"
             fi
+            if [ -f "$run/05_triage/check.md" ] && head -1 "$run/05_triage/check.md" | grep -q '^pass'; then
+              python _tools/triage_check.py "$run"
+            fi
             if [ -f "$run/06_report/report.md" ]; then
               python _tools/report.py "$run" --verify
             fi

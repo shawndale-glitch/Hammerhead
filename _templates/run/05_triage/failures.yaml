@@ -1,0 +1,8 @@
+# Failed cases of {run-id}, one entry each. Format: stages/05_triage/CONTEXT.md.
+failures:
+- case: "{TC-nn}"
+  proposed: "{defect | script | data | environment}"   # by the agent
+  reason: "{one sentence: why this cause}"
+  confirmed: ""                                         # a person writes the cause here
+  confirmed_by: ""                                      # "<role> (<name>), <date>"
+  defect: ""                                            # DEF-nnn when confirmed is defect

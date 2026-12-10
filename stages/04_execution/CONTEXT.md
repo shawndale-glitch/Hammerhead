@@ -11,7 +11,7 @@ One job: run every case against the release in `run.yaml` and record what happen
 Do NOT load: defects or reports from any run. Don't judge results here: a failed case is a finding for triage, not a reason to stop.
 
 ## Process
-1. If `runs/<run>/03_test-data/check.md` doesn't start with `pass`, stop.
+1. If `runs/<run>/03_test-data/check.md` doesn't start with `pass`, stop. When triage sent the run back here, run every case again, not only the ones that failed.
 2. Run `python _tools/execute.py runs/<run>`. It starts PayDesk at the release in `run.yaml`, creates each case's invoice, runs its steps and writes one row per case.
 3. Run `python _tools/results_check.py runs/<run> --write-check`.
 

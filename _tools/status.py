@@ -21,7 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from qa_common import ROOT, STAGES, load, read_check, rel, run_dir  # noqa: E402
 
 CHECKER = {"01_scope": "the PM", "02_test-design": "the process SME", "03_test-data": "_tools/sensitive_scan.py",
-           "04_execution": "_tools/results_check.py", "05_triage": "the business owner", "06_report": "the QA lead"}
+           "04_execution": "_tools/results_check.py",
+           "05_triage": "a person confirming each cause, then _tools/triage_check.py", "06_report": "the business owner"}
 
 
 PLACEHOLDER = re.compile(r"\{[A-Za-z][A-Za-z0-9 .|/,-]*\}")  # a template's {blank}, never filled-in YAML
@@ -45,10 +46,14 @@ def status(run: Path) -> list[str]:
             state = "pass"
         elif verdict and verdict.startswith("fail"):
             state = verdict.upper()[:4] + verdict[4:]
-            nxt = nxt or f"stopped at {s}: fix its output, then {CHECKER[s]} checks it again"
+            if "back to " in verdict:
+                target = verdict.split("back to ", 1)[1]
+                nxt = nxt or f"go back to {target}, then run 04_execution and 05_triage again"
+            else:
+                nxt = nxt or f"stopped at {s}: fix its output, then {CHECKER[s]} checks it again"
         elif outputs(folder) and unfilled(outputs(folder)):
             state = "in progress"
-            nxt = nxt or f"{s} is a copied template still being filled in (stages/{s}/CONTEXT.md)"
+            nxt = nxt or f"{s} has blanks still to fill (stages/{s}/CONTEXT.md)"
         elif outputs(folder):
             state = "waiting"
             nxt = nxt or f"{s} waits for its check by {CHECKER[s]}"

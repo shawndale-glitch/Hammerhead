@@ -20,7 +20,8 @@ A QA pipeline built as folders: one agent, six numbered stages, a check after ea
 |---|---|---|
 | starting a new run | run `python _tools/new_run.py <run-id> --release <x.y.z>`, then [01_scope](stages/01_scope/CONTEXT.md) | the stage's check |
 | a stage's `check.md` says `pass` | the next numbered stage in [stages/](CONTEXT.md) | the stage's check |
-| a `check.md` says `fail` | the same stage again, to fix its output | the stage's check |
+| a `check.md` says `fail: … back to <stage>` | that stage, then 04_execution and 05_triage again | the stage's check |
+| any other `check.md` says `fail` | the same stage again, to fix its output | the stage's check |
 | asked for status | run `python _tools/status.py` | report what it prints |
 | asked how the method works | [CONTEXT.md](CONTEXT.md), then [_shared/qa-rules.md](_shared/qa-rules.md) | |
 
