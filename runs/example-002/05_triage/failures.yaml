@@ -1,0 +1,8 @@
+# Failed cases of example-002, one entry each. Format: stages/05_triage/CONTEXT.md.
+failures:
+- case: TC-08
+  proposed: script
+  reason: "The model sends an approved invoice on to Schedule payment (11:280 then 11:262), so 'scheduled' is the right end state. The case expects 'approved': the test is wrong, not the release."
+  confirmed: script
+  confirmed_by: "QA lead (Shawn Dale), 2026-12-10"
+  defect: ""
