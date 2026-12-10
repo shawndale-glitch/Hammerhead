@@ -1,9 +1,9 @@
-# Reused unchanged from runs/example-001/02_test-design/cases.yaml: 1.1.1 changes no expected result.
+# Reused from runs/example-001/02_test-design/cases.yaml, plus TC-08: the approved side of the DEF-001 boundary.
 cases:
 - id: TC-01
   title: An invoice of €840 is scheduled without approval
   covers: [path-3, "11:262"]
-  criticality: critical
+  criticality: blocking
   invoice: small
   steps:
   - {do: pay, expect: 200}
@@ -12,7 +12,7 @@ cases:
 - id: TC-02
   title: An invoice of exactly €5,000 is scheduled without approval
   covers: ["11:277", "11:259"]
-  criticality: critical
+  criticality: blocking
   invoice: at-limit
   steps:
   - {do: pay, expect: 200}
@@ -21,7 +21,7 @@ cases:
 - id: TC-03
   title: An invoice of €5,000.01 can't be scheduled without approval
   covers: ["11:277", "11:259"]
-  criticality: critical
+  criticality: blocking
   invoice: just-over
   steps:
   - {do: pay, expect: 409}
@@ -30,7 +30,7 @@ cases:
 - id: TC-04
   title: An invoice of €6,120 is scheduled only after the Finance Manager approves it
   covers: [path-4, "11:280", "11:262"]
-  criticality: critical
+  criticality: blocking
   invoice: over-limit
   steps:
   - {do: pay, expect: 409}
@@ -64,4 +64,14 @@ cases:
   steps:
   - {do: approve, expect: 200}
   - {do: approve, expect: 409}
+  final_status: approved
+
+- id: TC-08
+  title: An invoice of €5,000.01 is scheduled once the Finance Manager approves it
+  covers: [path-4, "11:280", "11:262"]
+  criticality: blocking
+  invoice: just-over
+  steps:
+  - {do: approve, expect: 200}
+  - {do: pay, expect: 200}
   final_status: approved

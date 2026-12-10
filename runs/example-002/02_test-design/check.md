@@ -1,4 +1,4 @@
 pass
-by: Process SME (demo persona), 2026-12-09
+by: Process SME (demo persona), 2026-12-10
 
-Same cases as example-001; still match the model.
+TC-08 added for the approved side of the limit; the other cases are unchanged.

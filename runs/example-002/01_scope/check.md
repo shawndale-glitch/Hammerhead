@@ -1,4 +1,4 @@
 pass
-by: PM (demo persona), 2026-12-09
+by: PM (demo persona), 2026-12-10
 
-Retest plus full regression agreed.
+Retest, full regression and one new case agreed.
