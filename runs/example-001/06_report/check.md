@@ -1,4 +1,4 @@
 pass
-by: QA lead (Shawn Dale), 2026-12-09
+by: Business owner (demo persona), 2026-12-10
 
-Report matches the signed decision.
+No-go signed.

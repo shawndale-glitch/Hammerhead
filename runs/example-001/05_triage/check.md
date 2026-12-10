@@ -1,4 +1,4 @@
 pass
-by: Business owner (demo persona), 2026-12-09
+by: _tools/triage_check.py, 2026-12-10
 
-No-go signed. Release 1.1.0 is not deployed.
+2 failed case(s), each confirmed by a person as a release defect: DEF-001.

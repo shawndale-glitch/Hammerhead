@@ -1,0 +1,14 @@
+# Failed cases of example-001, one entry each. Format: stages/05_triage/CONTEXT.md.
+failures:
+- case: TC-03
+  proposed: defect
+  reason: "The model (rule 11:277, gateway 11:259) says an unapproved invoice over €5,000 can't be scheduled; the case follows the model and PayDesk scheduled it."
+  confirmed: defect
+  confirmed_by: "QA lead (Shawn Dale), 2026-12-10"
+  defect: DEF-001
+- case: TC-04
+  proposed: defect
+  reason: "Same rule as TC-03, at €6,120: PayDesk scheduled the invoice before approval."
+  confirmed: defect
+  confirmed_by: "QA lead (Shawn Dale), 2026-12-10"
+  defect: DEF-001
