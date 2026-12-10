@@ -74,4 +74,4 @@ cases:
   steps:
   - {do: approve, expect: 200}
   - {do: pay, expect: 200}
-  final_status: approved
+  final_status: scheduled
