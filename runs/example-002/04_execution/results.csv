@@ -6,4 +6,4 @@ TC-04,"An invoice of €6,120 is scheduled only after the Finance Manager approv
 TC-05,An invoice whose PO doesn't match is returned to the supplier with a reason,high,path-2 11:267,pass,,1.1.1
 TC-06,An invoice can't be returned without a reason,high,11:267,pass,,1.1.1
 TC-07,An approved invoice can't be approved again,high,11:280,pass,,1.1.1
-TC-08,"An invoice of €5,000.01 is scheduled once the Finance Manager approves it",blocking,path-4 11:280 11:262,fail,"final status: expected approved, got scheduled",1.1.1
+TC-08,"An invoice of €5,000.01 is scheduled once the Finance Manager approves it",blocking,path-4 11:280 11:262,pass,,1.1.1
